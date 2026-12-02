@@ -22,9 +22,8 @@ import {
   Button,
   IconButton,
   ToggleIconButton,
-} from '@/mastodon/components/button/redesign';
+} from '@/mastodon/components/button';
 import { useAppDispatch } from '@/mastodon/store';
-import { decode as decodeBase64 } from '@/mastodon/utils/base64';
 
 import classes from './canvas.module.scss';
 
@@ -49,8 +48,11 @@ const dataUrlToFile = (dataUrl: string, filename: string) => {
   const [header = '', base64 = ''] = dataUrl.split(',');
   const mimeType = /:(.*?);/.exec(header)?.[1] ?? 'image/png';
 
-  // File には ArrayBuffer を持つ Uint8Array しか渡せないためコピーする
-  const bytes = new Uint8Array(decodeBase64(base64));
+  const binary = window.atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
 
   return new File([bytes], filename, { type: mimeType });
 };

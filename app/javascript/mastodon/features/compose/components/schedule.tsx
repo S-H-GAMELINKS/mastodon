@@ -19,7 +19,7 @@ import {
   Button,
   buttonClasses,
   ToggleIconButton,
-} from '@/mastodon/components/button/redesign';
+} from '@/mastodon/components/button';
 import {
   createAppSelector,
   useAppDispatch,
