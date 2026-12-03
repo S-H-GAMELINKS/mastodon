@@ -6,6 +6,7 @@ module.exports = {
     'node_modules/**/*',
     'public/assets/**/*',
     'public/packs*/**/*',
+    'tmp/**/*',
     'vendor/**/*',
     'public/creatodon-folio/static/css/*',
     'public/gallery/static/css/*',

@@ -139,11 +139,6 @@ jobs:
         run: |
           tar xvzf artifacts.tar.gz
 
-      - name: Link test service worker
-        run: |
-          ln -sfn packs-test/sw.js public/sw.js
-          ln -sfn packs-test/sw.js.map public/sw.js.map
-
       - name: Set up Ruby environment
         timeout-minutes: 15
         uses: ./.github/actions/setup-ruby

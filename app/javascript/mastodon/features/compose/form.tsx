@@ -7,9 +7,8 @@ import { insertEmojiCompose } from '@/mastodon/actions/compose';
 import type { OnEmojiPick } from '@/mastodon/components/emoji/picker';
 import { normalizeKey } from '@/mastodon/components/hotkeys/utils';
 import {
-  closeComposer,
+  closeOrMinimizeComposer,
   getComposerTextarea,
-  selectComposerIsChanged,
   submitComposer,
 } from '@/mastodon/reducers/slices/composer';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
@@ -23,7 +22,7 @@ import { ComposeHints } from './components/hints';
 import { LanguageButton } from './components/language';
 import { ComposeReply } from './components/reply';
 import { ComposeSchedule } from './components/schedule';
-import { selectComposeType } from './components/selectors';
+import { selectComposePrivacy } from './components/selectors';
 import { ComposeSensitiveField } from './components/sensitive';
 import { ComposeSettingsMenu } from './components/settings';
 import { ComposeTextarea } from './components/textarea';
@@ -48,11 +47,10 @@ export const ComposeForm: React.FC<
   redirectOnSuccess,
   ...props
 }) => {
-  const type = useAppSelector(selectComposeType);
+  const visibility = useAppSelector(selectComposePrivacy);
 
   const { onEmojiPick, onSubmit } = useComposeHandlers({
     redirectOnSuccess,
-    headless,
   });
 
   const titleId = useId();
@@ -83,12 +81,9 @@ export const ComposeForm: React.FC<
         classes.root,
         headless && classes.headless,
         isDrawing && isCanvasExpanded && canvasClasses.expandedForm,
+        visibility === 'direct' && classes.background,
       )}
     >
-      {(type === 'message' || type === 'replyPrivate') && (
-        <div className={classes.background} />
-      )}
-
       {!headless && <ComposeFormHeader id={titleId} noMinimize={noMinimize} />}
 
       <div className={classes.toolbar}>
@@ -137,17 +132,14 @@ const allowedAroundShortCode =
 
 function useComposeHandlers({
   redirectOnSuccess,
-  headless,
 }: {
   redirectOnSuccess?: boolean;
-  headless?: boolean;
 }) {
   const text = useAppSelector((state) => state.compose.get('text') as string);
 
   const dispatch = useAppDispatch();
 
   const isModalOpen = useAppSelector((state) => state.modal.stack.size > 0);
-  const isComposerChanged = useAppSelector(selectComposerIsChanged);
   useEffect(() => {
     function escapeComposer(event: KeyboardEvent) {
       const key = normalizeKey(event.key);
@@ -156,25 +148,15 @@ function useComposeHandlers({
       }
 
       if (!event.defaultPrevented) {
-        dispatch(closeComposer());
+        dispatch(closeOrMinimizeComposer());
       }
-    }
-
-    function closePage(event: BeforeUnloadEvent) {
-      if (isComposerChanged && !headless) {
-        event.preventDefault();
-        return true;
-      }
-      return;
     }
 
     document.addEventListener('keydown', escapeComposer);
-    window.addEventListener('beforeunload', closePage);
     return () => {
       document.removeEventListener('keydown', escapeComposer);
-      window.removeEventListener('beforeunload', closePage);
     };
-  }, [dispatch, headless, isComposerChanged, isModalOpen]);
+  }, [dispatch, isModalOpen]);
 
   const onEmojiPick: OnEmojiPick = useCallback(
     (emoji) => {
