@@ -74,9 +74,8 @@ RSpec.describe 'Creatodon visibility check', :js, :streaming do
       .to have_text('公開範囲が「にゃーん」になっています。')
       .and have_field(composer_textarea_id, placeholder: 'どんなことを吐き出したい？')
 
-    # Alt+X で閲覧注意 (CW) 欄を表示する
-    find_field(composer_textarea_id).send_keys([:alt, 'x'])
-    fill_in frontend_translation('compose.sensitive.text'), with: 'CW'
+    # 閲覧注意 (CW) 欄は常に表示されている
+    find_field(placeholder: frontend_translation('compose.sensitive.placeholder')).fill_in(with: 'CW')
 
     compose_status('HALOやりたい')
 
