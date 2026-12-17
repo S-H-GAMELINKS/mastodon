@@ -12,7 +12,7 @@
       = ff.input :aggregate_reblogs,
                  hint: I18n.t('simple_form.hints.defaults.setting_aggregate_reblogs'),
                  label: I18n.t('simple_form.labels.defaults.setting_aggregate_reblogs'),
-                 recommended: true,
+                 recommended: :recommended,
                  wrapper: :with_label
 
     %h4= t 'preferences.posting_defaults'
@@ -55,7 +55,7 @@
                  wrapper: :with_label
 
     .fields-group
-      = ff.input :show_application, wrapper: :with_label, recommended: true, label: I18n.t('simple_form.labels.defaults.setting_show_application'), hint: I18n.t('simple_form.hints.defaults.setting_show_application')
+      = ff.input :show_application, wrapper: :with_label, recommended: :recommended, label: I18n.t('simple_form.labels.defaults.setting_show_application'), hint: I18n.t('simple_form.hints.defaults.setting_show_application')
 
     %h4= t '公開範囲「ポートフォリオ」でのデフォルトハッシュタグ'
 
@@ -68,7 +68,7 @@
     %h4= t 'アカウント引っ越し時のフォロー解除'
 
     .fields-group
-      = ff.input :unfollow_all_when_migrate, as: :boolean, wrapper: :with_label, recommended: true
+      = ff.input :unfollow_all_when_migrate, as: :boolean, wrapper: :with_label, recommended: :recommended
   %h2= t 'preferences.public_timelines'
 
   .fields-group
