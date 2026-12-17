@@ -34,7 +34,10 @@
     // do not reformat JS files as this will change too many files and cause merge conflicts with open PRs and forks
     "app/javascript/**/*.js",
     "app/javascript/**/*.jsx",
-    "streaming/**/*.js"
+    "streaming/**/*.js",
+
+    // Creatodon original
+    "/app/javascript/mastodon/features/compose/components/canvas.tsx"
   ],
   "experimentalSortPackageJson": false,
   "experimentalSortImports": {
